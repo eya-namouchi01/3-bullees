@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <style>
+        body {
+            font-family: calibri, sans-serif;
+            background: #41567E;
+            color: #FFFFFE;
+        }
+        canvas {
+            margin: 15px auto 15px auto;
+            display: block;
+        }
+        #footer {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+        }
+    </style>
+    <title>Course de bulles - Visualisation UE</title>
+</head>
+<body>
+    <!--
+        Ordre de chargement respectant les dépendances :
+        1. config         → constantes globales (aucune dépendance)
+        2. paysData       → données brutes     (aucune dépendance)
+        3. mappingStrat.  → stratégies OCP     (dépend : rien)
+        4. encodage       → logique d'encodage (dépend : mappingStrategies)
+        5. coloriste      → palettes couleurs  (dépend : config)
+        6. bulle          → entité bulle       (dépend : config, encodage)
+        7. bubbleFactory  → fabrique bulles    (dépend : encodage, bulle)
+        8. canvasRenderer → rendu bas niveau   (dépend : config, bulle, coloriste)
+        9. animationCtrl  → cycle animation    (aucune dépendance de classe)
+       10. affiche        → orchestrateur      (dépend : tout ce qui précède)
+       11. main           → point d'entrée     (dépend : affiche, data)
+    -->
+    <script src="js/config.js"></script>
+    <script src="js/paysData.js"></script>
+    <script src="js/mappingStrategies.js"></script>
+    <script src="js/encodage.js"></script>
+    <script src="js/coloriste.js"></script>
+    <script src="js/bulle.js"></script>
+    <script src="js/bubbleFactory.js"></script>
+    <script src="js/canvasRenderer.js"></script>
+    <script src="js/animationController.js"></script>
+    <script src="js/affiche.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
